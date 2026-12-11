@@ -1,0 +1,24 @@
+{
+  "sugestoes": [
+    {
+      "id": "sug-debate-em-grupo",
+      "titulo": "Debate em grupo",
+      "descricao": "Divida a turma em grupos e promova um debate sobre o tema da aula, com mediação e registro das principais ideias."
+    },
+    {
+      "id": "sug-quiz-interativo",
+      "titulo": "Quiz interativo",
+      "descricao": "Aplique um quiz de perguntas e respostas sobre o conteúdo, em grupo ou individualmente, com correção comentada ao final."
+    },
+    {
+      "id": "sug-projeto-pratico",
+      "titulo": "Projeto prático",
+      "descricao": "Proponha um projeto prático em que os estudantes apliquem o conteúdo na produção de um artefato ou solução."
+    },
+    {
+      "id": "sug-resolucao-de-problemas",
+      "titulo": "Resolução de problemas",
+      "descricao": "Apresente problemas contextualizados para que os estudantes discutam estratégias e construam soluções."
+    }
+  ]
+}

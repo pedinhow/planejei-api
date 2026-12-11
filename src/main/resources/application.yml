@@ -1,0 +1,76 @@
+spring:
+  application:
+    name: planejei-backend
+  profiles:
+    default: dev
+  servlet:
+    multipart:
+      # O limite do arquivo vem de planejei.upload.tamanho-maximo. O limite da
+      # requisição precisa ser maior por causa do overhead do multipart; ao
+      # aumentar o arquivo, aumente também MULTIPART_MAX_REQUEST_SIZE.
+      max-file-size: ${planejei.upload.tamanho-maximo:10MB}
+      max-request-size: ${MULTIPART_MAX_REQUEST_SIZE:11MB}
+  jackson:
+    default-property-inclusion: non_null
+    time-zone: UTC
+  mail:
+    # Mailtrap (modo Sandbox por padrão). Credenciais vêm de variáveis de
+    # ambiente; nunca são gravadas no código ou no repositório.
+    host: ${MAIL_HOST:sandbox.smtp.mailtrap.io}
+    port: ${MAIL_PORT:2525}
+    username: ${MAIL_USERNAME:}
+    password: ${MAIL_PASSWORD:}
+    auth: ${MAIL_AUTH:true}
+    starttls:
+      enable: ${MAIL_STARTTLS:true}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+  flyway:
+    locations: classpath:db/migration
+
+server:
+  port: 8080
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+info:
+  app:
+    name: ${spring.application.name}
+    version: 0.1.0
+
+planejei:
+  jwt:
+    expiracao: 2h
+    emissor: planejei
+  upload:
+    diretorio: ${UPLOAD_DIR:./dados/uploads}
+    tamanho-maximo: 10MB
+  email:
+    remetente: ${EMAIL_REMETENTE:Planejei <nao-responder@planejei.local>}
+    frontend-url: ${FRONTEND_BASE_URL:http://localhost:5173}
+  token:
+    recuperacao-senha: ${TOKEN_RECUPERACAO_SENHA:30m}
+    confirmacao-email: ${TOKEN_CONFIRMACAO_EMAIL:24h}
+  cors:
+    origens-permitidas:
+      - ${CORS_ORIGEM_WEB:http://localhost:5173}
+      - ${CORS_ORIGEM_WEB_ALT:http://localhost:3000}
+
+springdoc:
+  override-with-generic-response: false
+  api-docs:
+    path: /api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    operations-sorter: method
+    tags-sorter: alpha

@@ -1,0 +1,13 @@
+spring:
+  datasource:
+    url: ${TEST_DB_URL:jdbc:postgresql://localhost:5432/planejei_test}
+    username: ${TEST_DB_USER:planejei}
+    password: \${TEST_DB_PASSWORD:}
+  jpa:
+    show-sql: false
+
+planejei:
+  jwt:
+    secret: \${JWT_SECRET:}
+  upload:
+    diretorio: target/test-uploads
